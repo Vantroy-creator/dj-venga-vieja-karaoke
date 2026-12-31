@@ -1,0 +1,41 @@
+/* DJ Venga Vieja · Karaoke web (mismos colores que el DJ) */
+:root { color-scheme: dark; --fondo: #0e0f11; --tarjeta: #16171a; --borde: #33363d; --texto: #f3f2ee; --suave: #a9acb4; --acento: #f6c343; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 1rem/1.5 "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 18px 48px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+h1 { font-size: 1.7rem; line-height: 1.15; margin: 0; }
+h2 { font-size: 1.2rem; margin: 34px 0 4px; }
+.marca { color: var(--acento); font-weight: 600; margin: 0; }
+.nota, footer { color: var(--suave); font-size: .9rem; margin: 6px 0 12px; }
+footer { margin-top: 36px; }
+a { color: var(--acento); }
+label { display: block; margin: 14px 0 5px; }
+input { width: 100%; font: inherit; color: var(--texto); background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 12px; }
+button { font: inherit; color: var(--texto); background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.principal { background: var(--acento); border-color: var(--acento); color: #17130a; font-weight: 700; width: 100%; padding: 13px; }
+.texto { background: none; border: 0; color: var(--suave); text-decoration: underline; padding-left: 0; }
+#mensaje { min-height: 1.5em; margin: 8px 0; color: var(--acento); }
+#lista { list-style: none; padding: 0; margin: 0 0 14px; }
+#lista li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+#lista div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#lista b { display: block; }
+#lista span { color: var(--suave); font-size: .92rem; }
+#catalogo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#catalogo button { text-align: left; }
+#escena { position: fixed; inset: 0; z-index: 10; background: #000; display: grid; grid-template-rows: 1fr auto; }
+#video, #presentacion { grid-area: 1 / 1; min-height: 0; min-width: 0; }
+#video iframe { width: 100%; height: 100%; border: 0; display: block; }
+#presentacion { z-index: 1; background: var(--fondo); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; gap: 10px; }
+#presentacion p { margin: 0; overflow-wrap: anywhere; max-width: 100%; }
+#preTitulo { color: var(--suave); font-size: 1.2rem; }
+#preNombre { font-size: clamp(2.2rem, 9vw, 6rem); font-weight: 800; line-height: 1.05; color: var(--acento); }
+#preCancion { font-size: clamp(1.1rem, 3.5vw, 2rem); }
+#presentacion .principal { width: auto; padding: 14px 34px; margin-top: 16px; }
+#barra { grid-row: 2; background: var(--fondo); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; }
+#barra p { margin: 0; overflow-wrap: anywhere; }
+#barra div { display: flex; flex-wrap: wrap; gap: 6px; }
+#barra button { padding: 8px 11px; font-size: .9rem; }

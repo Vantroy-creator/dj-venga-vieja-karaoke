@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Karaoke por turnos: anoten a los cantantes y canten con la letra en pantalla.">
+<title>Karaoke · DJ Venga Vieja</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
+<link rel="stylesheet" href="css/karaoke-web.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="marca">DJ Venga Vieja</p>
+      <h1>Karaoke por turnos</h1>
+    </div>
+    <button type="button" id="compartir">Compartir</button>
+  </header>
+
+  <form id="anotar">
+    <label for="quien">¿Quién canta?</label>
+    <input id="quien" maxlength="40" autocomplete="off" required>
+    <label for="con">¿Canta con alguien? (opcional)</label>
+    <input id="con" maxlength="40" autocomplete="off">
+    <label for="cual">¿Qué va a cantar?</label>
+    <input id="cual" maxlength="200" list="canciones" autocomplete="off" placeholder="Elige una o pega un enlace de YouTube" required>
+    <datalist id="canciones"></datalist>
+    <p class="nota">¿No está en la lista? Escríbela, <a id="buscar" href="https://www.youtube.com/results?search_query=karaoke" target="_blank" rel="noopener">búscala en YouTube</a> y pega aquí el enlace del video.</p>
+    <p id="mensaje" role="status"></p>
+    <button class="principal" id="btnAnotar">Anotar</button>
+  </form>
+
+  <section aria-labelledby="tituloTurnos">
+    <h2 id="tituloTurnos">Turnos</h2>
+    <p class="nota">Canta primero quien menos ha cantado.</p>
+    <ol id="lista"></ol>
+    <button type="button" class="principal" id="empezar" hidden>Empezar a cantar</button>
+    <button type="button" class="texto" id="reiniciar" hidden>Empezar de cero</button>
+  </section>
+
+  <section aria-labelledby="tituloLista">
+    <h2 id="tituloLista">Canciones listas</h2>
+    <div id="catalogo"></div>
+  </section>
+  <footer>La lista se guarda solo en este aparato. Los videos son de YouTube y pueden traer anuncios.</footer>
+</main>
+
+<div id="escena" hidden>
+  <div id="video"></div>
+  <div id="presentacion">
+    <p id="preTitulo"></p>
+    <p id="preNombre"></p>
+    <p id="preCancion"></p>
+    <button type="button" class="principal" id="cantar">Empezar</button>
+  </div>
+  <div id="barra">
+    <p id="ahora"></p>
+    <div>
+      <button type="button" id="pausa">Pausa</button>
+      <button type="button" id="repetir">Desde el principio</button>
+      <button type="button" id="siguiente">Siguiente</button>
+      <button type="button" id="completa">Pantalla completa</button>
+      <button type="button" id="salir">Salir</button>
+    </div>
+  </div>
+</div>
+<script src="js/cola-karaoke.js"></script>
+<script src="js/karaoke-web.js"></script>
+</body>
+</html>
