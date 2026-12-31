@@ -19,9 +19,9 @@ button:disabled { opacity: .55; cursor: default; }
 .principal { background: var(--acento); border-color: var(--acento); color: #17130a; font-weight: 700; width: 100%; padding: 13px; }
 .texto { background: none; border: 0; color: var(--suave); text-decoration: underline; padding-left: 0; }
 #mensaje { min-height: 1.5em; margin: 8px 0; color: var(--acento); }
-#lista { list-style: none; padding: 0; margin: 0 0 14px; }
-#lista li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
-#lista div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#lista, #sumadas { list-style: none; padding: 0; margin: 0 0 14px; }
+#lista li, #sumadas li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+#lista div, #sumadas div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #lista b { display: block; }
 #lista span { color: var(--suave); font-size: .92rem; }
 #catalogo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

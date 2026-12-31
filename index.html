@@ -30,6 +30,7 @@
     <p class="nota">¿No está en la lista? Escríbela, <a id="buscar" href="https://www.youtube.com/results?search_query=karaoke" target="_blank" rel="noopener">búscala en YouTube</a> y pega aquí el enlace del video.</p>
     <p id="mensaje" role="status"></p>
     <button class="principal" id="btnAnotar">Anotar</button>
+    <button type="button" class="texto" id="sumar">Solo sumar la canción a la lista</button>
   </form>
 
   <section aria-labelledby="tituloTurnos">
@@ -43,6 +44,10 @@
   <section aria-labelledby="tituloLista">
     <h2 id="tituloLista">Canciones listas</h2>
     <div id="catalogo"></div>
+    <div id="cajaSumadas" hidden>
+      <h2>Canciones que sumaron</h2>
+      <ul id="sumadas"></ul>
+    </div>
   </section>
   <footer>La lista se guarda solo en este aparato. Los videos son de YouTube y pueden traer anuncios.</footer>
 </main>

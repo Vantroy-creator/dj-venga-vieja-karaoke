@@ -48,6 +48,19 @@ const KaraokeWeb = {
     this.guardar(); this.pintar();
     return { ok: `${nombre} quedó en la lista con «${x.titulo}».${nota}` };
   },
+  // Suma a la lista el karaoke de un enlace, sin anotar a nadie
+  async sumar(texto) {
+    const id = ColaKaraoke.idVideo(texto);
+    if (!id) return { error: "Para sumar una canción, pega el enlace de un karaoke de YouTube." };
+    const v = await this.infoVideo(id);
+    if (!v.ok) return { error: "Ese video no se puede usar fuera de YouTube. Prueba con otro." };
+    if (!v.titulo) return { error: "No pude leer el nombre del video. Prueba otra vez." };
+    const ya = this.catalogo.find((c) => c.videos.includes(id));
+    if (ya) return { error: `Ya está en la lista: «${ya.titulo}».` };
+    this.extra = [...this.extra, { titulo: v.titulo, artista: "", videos: [id] }].slice(-300);
+    this.guardar(); this.pintar();
+    return { ok: `«${v.titulo}» ya está en la lista.` + (v.pista ? "" : " Ojo: el video no dice que sea karaoke y puede traer la voz original.") };
+  },
   async infoVideo(id) {
     const [titulo, sirve] = await Promise.all([
       fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id))
@@ -189,6 +202,15 @@ const KaraokeWeb = {
       b.onclick = () => { $("cual").value = b.textContent; $("quien").focus(); $("anotar").scrollIntoView({ block: "center" }); };
       return b;
     }));
+    $("cajaSumadas").hidden = !this.extra.length;
+    $("sumadas").replaceChildren(...this.extra.map((c) => {
+      const li = document.createElement("li"), d = document.createElement("div"), q = document.createElement("button");
+      d.textContent = c.titulo;
+      q.type = "button"; q.textContent = "Quitar"; q.setAttribute("aria-label", `Quitar ${c.titulo} de la lista`);
+      q.onclick = () => { this.extra = this.extra.filter((y) => y !== c); this.guardar(); this.pintar(); };
+      li.append(d, q);
+      return li;
+    }));
     const sig = ColaKaraoke.ordenar(this.cola, this.actual ? { ...this.cantadas, [normalizar(this.actual.nombre)]: (this.cantadas[normalizar(this.actual.nombre)] || 0) + 1 } : this.cantadas);
     $("ahora").textContent = this.actual ? `Canta ${this.actual.nombre}${sig[0] ? ` · Sigue ${sig[0].nombre}` : ""}` : "";
     const cantando = !!this.player;
@@ -204,14 +226,24 @@ const KaraokeWeb = {
       e.preventDefault();
       const nombre = $("quien").value.trim(), texto = $("cual").value.trim();
       if (!nombre || !texto || $("btnAnotar").disabled) return;
-      $("btnAnotar").disabled = true;
+      $("btnAnotar").disabled = $("sumar").disabled = true;
       this.decir(ColaKaraoke.idVideo(texto) ? "Probando el video…" : "");
       try {
         const r = await this.anotar(nombre, $("con").value.trim(), texto);
         this.decir(r.ok || r.error);
         if (r.ok) { $("anotar").reset(); }
-      } finally { $("btnAnotar").disabled = false; }
+      } finally { $("btnAnotar").disabled = $("sumar").disabled = false; }
     });
+    $("sumar").onclick = async () => {
+      const texto = $("cual").value.trim();
+      $("btnAnotar").disabled = $("sumar").disabled = true;
+      this.decir(ColaKaraoke.idVideo(texto) ? "Probando el video…" : "");
+      try {
+        const r = await this.sumar(texto);
+        this.decir(r.ok || r.error);
+        if (r.ok) $("cual").value = "";
+      } finally { $("btnAnotar").disabled = $("sumar").disabled = false; }
+    };
     $("buscar").addEventListener("click", () => {
       const t = $("cual").value.trim();
       $("buscar").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(("karaoke " + (/https?:/.test(t) ? "" : t)).trim());
